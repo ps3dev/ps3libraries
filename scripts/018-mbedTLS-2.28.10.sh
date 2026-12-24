@@ -63,7 +63,8 @@ export NM=${TOOLCHAIN_PATH}nm
 export CXXCPP=${TOOLCHAIN_PATH}cpp
 export RANLIB=${TOOLCHAIN_PATH}ranlib
 export LDFLAGS="-L$PS3DEV/ppu/powerpc64-ps3-elf/lib -L$PSL1GHT/ppu/lib -L$PS3DEV/portlibs/ppu/lib -lrt -llv2"
-export CFLAGS="-I../include -I$PS3DEV/ppu/powerpc64-ps3-elf/include -I$PSL1GHT/ppu/include -I$PS3DEV/portlibs/ppu/include -mcpu=cell"
+export CFLAGS="-I../include -I$PS3DEV/ppu/powerpc64-ps3-elf/include -I$PSL1GHT/ppu/include -I$PS3DEV/portlibs/ppu/include -O3 -mcpu=cell -mtune=cell -maltivec -mabi=altivec -fomit-frame-pointer -DMBEDTLS_AES_ROM_TABLE"
+
 
 echo "Build library..."
 ## Compile and install.
